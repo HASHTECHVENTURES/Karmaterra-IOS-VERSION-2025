@@ -10,7 +10,6 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import type { User, LoginResult, AuthContextType } from "@/types";
 import { Capacitor } from "@capacitor/core";
 import { StatusBar, Style } from "@capacitor/status-bar";
-import { App as CapacitorApp } from "@capacitor/app";
 
 // Pages
 import AuthPage from "./pages/AuthPage";
@@ -35,79 +34,7 @@ import PrivacyPage from "./pages/PrivacyPage";
 
 const queryClient = new QueryClient();
 
-// Component to handle Android back button
-const AndroidBackButtonHandler = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  useEffect(() => {
-    // Only handle back button on Android
-    if (Capacitor.getPlatform() !== 'android') {
-      return;
-    }
-
-    const handleBackButton = () => {
-      // Pages that should navigate to home instead of exiting
-      const servicePages = [
-        '/know-your-skin',
-        '/know-your-hair',
-        '/hair-analysis',
-        '/skin-analysis-results',
-        '/hair-analysis-results',
-        '/ingredients',
-        '/ask-karma',
-        '/progress-tracking',
-        '/blogs',
-        '/market',
-        '/profile',
-        '/community',
-        '/terms',
-        '/privacy'
-      ];
-
-      // Check if we're on a service page
-      const isServicePage = servicePages.some(path => 
-        location.pathname === path || location.pathname.startsWith(path + '/')
-      );
-      
-      // Check if we're on home page or auth page
-      const isHomePage = location.pathname === '/' || location.pathname === '/auth';
-      
-      // If we're on a service page, navigate back to home
-      if (isServicePage) {
-        navigate('/');
-        return;
-      }
-      
-      // If we're on home or auth page, exit the app
-      if (isHomePage) {
-        CapacitorApp.exitApp();
-        return;
-      }
-      
-      // For other pages (like blog detail), try to go back in history
-      if (window.history.length > 1) {
-        navigate(-1);
-        return;
-      }
-      
-      // If no history, go to home
-      navigate('/');
-    };
-
-    // Register the back button listener
-    // Note: Adding a listener automatically prevents default exit behavior
-    // We handle navigation manually and explicitly exit on home page
-    const listener = CapacitorApp.addListener('backButton', handleBackButton);
-
-    return () => {
-      // Cleanup listener on unmount
-      listener.remove();
-    };
-  }, [navigate, location.pathname]);
-
-  return null; // This component doesn't render anything
-};
+// iOS uses native swipe gestures for navigation, no custom handler needed
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
@@ -138,13 +65,13 @@ const App = () => {
 
 
   useEffect(() => {
-    // Configure Android status bar to overlay the WebView and respect safe areas
+    // Configure status bar for iOS
     const configureStatusBar = async () => {
       try {
-        if (Capacitor.getPlatform() === 'android') {
-          await StatusBar.setOverlaysWebView({ overlay: true });
-          await StatusBar.setBackgroundColor({ color: '#22c55e' });
+        if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios') {
+          // iOS status bar is configured via Info.plist and capacitor.config.ts
           await StatusBar.setStyle({ style: Style.Light });
+          await StatusBar.setOverlaysWebView({ overlay: true });
         }
       } catch (err) {
         // Non-fatal if plugin not available in web/dev
@@ -424,7 +351,6 @@ const App = () => {
             <Toaster />
             <Sonner />
             <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-              <AndroidBackButtonHandler />
               <div className="min-h-screen safe-area-top">
                 <Routes>
                 <Route path="/" element={user ? <HomePage /> : <AuthPage />} />

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Waves, Zap, Sun, Wind, Camera, Sparkles, CheckCircle, Star, Heart, Shield, Droplets, Scissors, ShoppingBag } from "lucide-react";
-import { AndroidPageHeader } from "../../components/AndroidBackButton";
+import { PageHeader } from "../../components/BackButton";
 
 const KnowYourHairPage = () => {
   const navigate = useNavigate();
@@ -88,8 +88,8 @@ const KnowYourHairPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-green-50">
-      {/* Android Material Design Header */}
-      <AndroidPageHeader
+      {/* iOS Header */}
+      <PageHeader
         title="Know Your Hair"
         subtitle="Discover your hair type & care routine"
         backTo="/"

@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-interface AndroidBackButtonProps {
+interface BackButtonProps {
   /** Text to display next to the back icon (optional, defaults to none) */
   label?: string;
   /** Navigation path when clicked. If not provided, uses navigate(-1) for native back behavior */
@@ -13,21 +13,21 @@ interface AndroidBackButtonProps {
 }
 
 /**
- * Android Material Design compliant back button component
+ * iOS back button component
  * 
- * Guidelines followed:
- * - Minimum touch target: 48dp (12px = 3rem in Tailwind)
- * - Icon size: 24dp (6px = 1.5rem in Tailwind)
+ * Guidelines (iOS Human Interface Guidelines):
+ * - Minimum touch target: 44pt
+ * - Icon size: 24pt
  * - Proper padding and spacing
  * - Respects safe areas for notched devices
  * - Consistent placement (top-left)
  */
-export const AndroidBackButton = ({ 
+export const BackButton = ({ 
   label, 
   to, 
   onClick, 
   className = "" 
-}: AndroidBackButtonProps) => {
+}: BackButtonProps) => {
   const navigate = useNavigate();
 
   const handleClick = () => {
@@ -36,7 +36,7 @@ export const AndroidBackButton = ({
     } else if (to) {
       navigate(to);
     } else {
-      navigate(-1); // Native Android back behavior
+      navigate(-1); // Native back behavior
     }
   };
 
@@ -47,7 +47,7 @@ export const AndroidBackButton = ({
       title={label || "Go back"}
       className={`
         inline-flex items-center gap-2
-        min-h-[48px] min-w-[48px] px-3 py-3
+        min-h-[44px] min-w-[44px] px-3 py-3
         text-gray-700 hover:text-gray-900
         hover:bg-gray-100 active:bg-gray-200
         rounded-full transition-colors duration-200
@@ -71,12 +71,12 @@ export const AndroidBackButton = ({
 };
 
 /**
- * Android Material Design compliant page header with back button
+ * iOS page header with back button
  * 
  * This component provides a consistent header layout across all pages
- * following Android Material Design guidelines.
+ * following iOS Human Interface Guidelines.
  */
-interface AndroidPageHeaderProps {
+interface PageHeaderProps {
   /** Page title */
   title: string;
   /** Optional subtitle */
@@ -91,14 +91,14 @@ interface AndroidPageHeaderProps {
   className?: string;
 }
 
-export const AndroidPageHeader = ({
+export const PageHeader = ({
   title,
   subtitle,
   backTo,
   onBack,
   rightContent,
   className = ""
-}: AndroidPageHeaderProps) => {
+}: PageHeaderProps) => {
   return (
     <header className={`
       bg-white/95 backdrop-blur-sm
@@ -109,10 +109,10 @@ export const AndroidPageHeader = ({
       ${className}
     `}>
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between min-h-[56px] py-2">
+        <div className="flex items-center justify-between min-h-[44px] py-2">
           {/* Left: Back Button */}
-          <div className="flex items-center min-w-[48px]">
-            <AndroidBackButton to={backTo} onClick={onBack} />
+          <div className="flex items-center min-w-[44px]">
+            <BackButton to={backTo} onClick={onBack} />
           </div>
 
           {/* Center: Title */}
@@ -128,13 +128,12 @@ export const AndroidPageHeader = ({
           </div>
 
           {/* Right: Actions or Spacer */}
-          <div className="flex items-center justify-end min-w-[48px]">
-            {rightContent || <div className="w-12" />}
+          <div className="flex items-center justify-end min-w-[44px]">
+            {rightContent || <div className="w-11" />}
           </div>
         </div>
       </div>
     </header>
   );
 };
-
 

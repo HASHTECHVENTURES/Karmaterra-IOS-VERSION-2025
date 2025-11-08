@@ -1,12 +1,12 @@
 import { useNavigate } from "react-router-dom";
-import { AndroidPageHeader } from "../components/AndroidBackButton";
+import { PageHeader } from "../components/BackButton";
 
 const TermsPage = () => {
   const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50">
-      {/* Android Material Design Header */}
-      <AndroidPageHeader
+      {/* iOS Header */}
+      <PageHeader
         title="Terms & Conditions"
         onBack={() => navigate(-1)}
       />

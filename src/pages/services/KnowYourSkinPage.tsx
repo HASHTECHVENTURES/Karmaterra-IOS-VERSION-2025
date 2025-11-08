@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, LoaderCircle, History, Camera, AlertCircle, ChevronDown, ChevronUp } from "lucide-react";
-import { AndroidPageHeader } from "../../components/AndroidBackButton";
+import { PageHeader } from "../../components/BackButton";
 import Questionnaire, { QuestionnaireAnswers } from "../../components/Questionnaire";
 import PhotoCapture from "../../components/PhotoCapture";
 import { analyzeSkin } from "../../services/geminiService";
@@ -735,8 +735,8 @@ const KnowYourSkinPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50">
-      {/* Android Material Design Header */}
-      <AndroidPageHeader
+      {/* iOS Header */}
+      <PageHeader
         title="Know Your Skin"
         subtitle={useLocalMcq ? 'AI-powered analysis' : 'Embedded analysis'}
         backTo="/"

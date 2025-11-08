@@ -2,7 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Clock, User, Calendar, Share2, Heart } from "lucide-react";
-import { AndroidPageHeader } from "../components/AndroidBackButton";
+import { PageHeader } from "../components/BackButton";
 import { supabase } from "@/lib/supabase";
 
 const BlogDetailPage = () => {
@@ -95,8 +95,8 @@ const BlogDetailPage = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Android Material Design Header */}
-      <AndroidPageHeader
+      {/* iOS Header */}
+      <PageHeader
         title={post?.title || "Blog Post"}
         onBack={() => navigate(-1)}
         rightContent={

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
 import { User } from "lucide-react";
-import { AndroidPageHeader } from "../components/AndroidBackButton";
+import { PageHeader } from "../components/BackButton";
 import { supabase } from "@/lib/supabase";
 
 const ProfilePage = () => {
@@ -107,8 +107,8 @@ const ProfilePage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-karma-cream via-background to-karma-light-gold">
-      {/* Android Material Design Header */}
-      <AndroidPageHeader
+      {/* iOS Header */}
+      <PageHeader
         title="Profile"
         backTo="/"
       />

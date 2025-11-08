@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Plus, Send, MessageSquare, Trash2, Menu, X, History } from "lucide-react";
-import { AndroidPageHeader } from "../components/AndroidBackButton";
+import { PageHeader } from "../components/BackButton";
 import { useAuth } from "@/App";
 import { karmaAI, type Message as AIMessage, type Conversation } from "@/services/karmaAIService";
 import { useToast } from "@/hooks/use-toast";
@@ -369,8 +369,8 @@ Feel free to ask me anything!`,
 
       {/* Main Chat Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Android Material Design Header */}
-        <AndroidPageHeader
+        {/* iOS Header */}
+        <PageHeader
           title={currentConversation ? currentConversation.title : 'Karma Terra AI'}
           subtitle="Your AI Beauty Assistant"
           backTo="/"

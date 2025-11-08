@@ -334,7 +334,7 @@ export const generatePDFReport = async (report: Report): Promise<void> => {
   const fileName = `KarmaTerra_Skin_Analysis_${report.userData.name.replace(/\s+/g, '_')}_${report.date.replace(/\//g, '-')}.pdf`;
 
   try {
-    if (Capacitor.getPlatform() === 'android' || Capacitor.getPlatform() === 'ios') {
+    if (Capacitor.getPlatform() === 'ios') {
       const pdfBlob = doc.output('blob');
       const reader = new FileReader();
       const filePath = `karmaterra/${fileName}`;

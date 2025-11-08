@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { LoaderCircle, AlertCircle, ChevronDown, ChevronUp } from "lucide-react";
-import { AndroidPageHeader } from "../components/AndroidBackButton";
+import { PageHeader } from "../components/BackButton";
 import HairQuestionnaire, { HairQuestionnaireAnswers } from "../components/HairQuestionnaire";
 import HairPhotoCapture from "../components/HairPhotoCapture";
 import { analyzeHair, HairAnalysisResult } from "../services/geminiService";
@@ -513,8 +513,8 @@ const HairAnalysisPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-green-50">
-      {/* Android Material Design Header */}
-      <AndroidPageHeader
+      {/* iOS Header */}
+      <PageHeader
         title="Hair Analysis"
         subtitle="AI-powered hair health assessment"
         backTo="/"

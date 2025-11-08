@@ -5,10 +5,7 @@ const config: CapacitorConfig = {
   appName: 'KarmaTerra',
   webDir: 'dist',
   server: {
-    androidScheme: 'https',
     iosScheme: 'https',
-    // Enable cleartext traffic for local development
-    cleartext: true,
     // Allow in-app navigation to trusted domains (product pages, CDN, APIs)
     allowNavigation: [
       // KarmaTerra site
@@ -28,17 +25,15 @@ const config: CapacitorConfig = {
       'wa.me'
     ]
   },
-  android: {
-    // Enable edge-to-edge display for Android
-    backgroundColor: '#ffffff',
-    // Allow web view to handle display cutouts
-    allowMixedContent: true
-  },
   ios: {
     // iOS-specific configurations
     contentInset: 'always',
     // Handle safe areas properly
-    scrollEnabled: true
+    scrollEnabled: true,
+    // Enable keyboard resize
+    keyboardResize: 'body',
+    // Handle safe area insets
+    handleKeyboard: true
   },
   plugins: {
     SplashScreen: {
@@ -46,8 +41,6 @@ const config: CapacitorConfig = {
       backgroundColor: '#ffffff',
       showSpinner: true,
       spinnerColor: '#22c55e',
-          // Ensure splash screen respects safe areas and does not crop logo
-          androidScaleType: 'CENTER_INSIDE',
       iosSpinnerStyle: 'large',
       splashFullScreen: true,
       splashImmersive: false
@@ -61,9 +54,7 @@ const config: CapacitorConfig = {
     Keyboard: {
       resize: 'body',
       style: 'dark',
-      resizeOnFullScreen: true,
-      // Improved keyboard handling for Android
-      accessBar: false
+      resizeOnFullScreen: true
     }
   }
 };

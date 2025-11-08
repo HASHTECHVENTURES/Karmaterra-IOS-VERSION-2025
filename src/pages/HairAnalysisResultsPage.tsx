@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Report } from '../types';
 import { AlertCircle, ChevronDown, ChevronUp } from 'lucide-react';
 import { HairAnalysisResult } from '../services/geminiService';
-import { AndroidPageHeader } from '../components/AndroidBackButton';
+import { PageHeader } from '../components/BackButton';
 
 const getSeverityColor = (severity: 'Mild' | 'Medium' | 'Severe' | 'N/A') => {
   switch (severity) {
@@ -65,8 +65,8 @@ const HairAnalysisResultsPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Android Material Design Header */}
-      <AndroidPageHeader
+      {/* iOS Header */}
+      <PageHeader
         title="Hair Analysis Report"
         subtitle={`For: ${userData.name} | ${date}`}
         onBack={() => navigate(-1)}

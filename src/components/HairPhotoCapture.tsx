@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Camera, CheckCircle } from 'lucide-react';
-import { Capacitor } from '@capacitor/core';
 
 interface HairPhotoCaptureProps {
   onComplete: (images: { front: string; top: string }) => void;
@@ -18,44 +17,7 @@ const HairPhotoCapture: React.FC<HairPhotoCaptureProps> = ({ onComplete }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Lock screen orientation to portrait when camera is active
-  useEffect(() => {
-    const lockOrientation = async () => {
-      if (Capacitor.getPlatform() === 'android' && showCamera) {
-        try {
-          // Use Screen Orientation API if available
-          if (screen.orientation && 'lock' in screen.orientation) {
-            await (screen.orientation as ScreenOrientation).lock('portrait');
-          }
-        } catch (err) {
-          // Lock may fail if not user-initiated or not supported
-          console.warn('Could not lock orientation:', err);
-        }
-      }
-    };
-
-    const unlockOrientation = async () => {
-      if (Capacitor.getPlatform() === 'android') {
-        try {
-          if (screen.orientation && 'unlock' in screen.orientation) {
-            await (screen.orientation as ScreenOrientation).unlock();
-          }
-        } catch (err) {
-          console.warn('Could not unlock orientation:', err);
-        }
-      }
-    };
-
-    if (showCamera) {
-      lockOrientation();
-    }
-
-    return () => {
-      if (!showCamera) {
-        unlockOrientation();
-      }
-    };
-  }, [showCamera]);
+  // iOS orientation is handled via Info.plist - no need for programmatic locking
 
   useEffect(() => {
     const stopStream = () => {

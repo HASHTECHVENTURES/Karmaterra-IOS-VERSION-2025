@@ -6,7 +6,7 @@
 All colors MUST be HSL.
 */
 
-/* Android Safe Area Support - Critical for display cutouts and notches */
+/* iOS Safe Area Support - Critical for display cutouts and notches */
 @supports (padding: max(0px)) {
   :root {
     --safe-area-inset-top: env(safe-area-inset-top, 0px);
